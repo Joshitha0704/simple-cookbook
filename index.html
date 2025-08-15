@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Simple Cooking Website</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* CSS for header */
+    .header {
+      background-color: #f5f5f5;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header .logo {
+      font-size: 24px;
+      color: #333;
+      text-decoration: none;
+    }
+
+    .nav-items a {
+      text-decoration: none;
+      color: #333;
+      padding: 10px 15px;
+    }
+
+    /* CSS for main content */
+    main {
+      flex: 1;
+    }
+
+    .intro {
+      background-color: #f0f0f0;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .intro h1 {
+      font-size: 36px;
+      color: #333;
+      margin: 0;
+    }
+
+    .intro p {
+      font-size: 18px;
+      color: #666;
+      margin: 20px 0;
+    }
+
+    .intro button {
+      background-color: #5edaf0;
+      color: #333;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    /* CSS for recipe section */
+    .recipes {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 40px 20px;
+      background-color: #fff;
+    }
+
+    .recipe {
+      text-align: center;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      width: 30%;
+      margin-bottom: 20px;
+      cursor: pointer;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .recipe img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .recipe h3 {
+      font-size: 24px;
+      color: #333;
+      margin: 10px 0;
+    }
+
+    .recipe p {
+      font-size: 16px;
+      color: #666;
+      margin: 10px 0;
+    }
+
+    /* CSS for recipe details */
+    .recipe-details {
+      display: none;
+      padding: 20px;
+      border: 1px solid #e0e0e0;
+      border-radius: 5px;
+      background-color: #f9f9f9;
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      top: 20%;
+      left: 20%;
+      width: 60%;
+      max-height: 60%;
+      overflow-y: auto;
+      z-index: 1000;
+    }
+
+    .recipe-details h3 {
+      margin-top: 0;
+    }
+
+    .recipe-details .close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #f00;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    .footer {
+      background-color: #302f49;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .footer .copy {
+      margin-bottom: 10px;
+    }
+
+    .bottom-links {
+      display: flex;
+      justify-content: center;
+      align-items: bottom;
+    }
+
+    .bottom-links a {
+      text-decoration: none;
+      color: #a1a1a1;
+      padding: 0 10px;
+    }
+
+    .bottom-links a:hover {
+      color: #fff;
+    }
+
+    /* Modal Styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.4);
+    }
+
+    .modal-content {
+      background-color: #fefefe;
+      margin: 15% auto;
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%;
+      max-width: 600px;
+      position: relative;
+    }
+
+    .modal-header, .modal-footer {
+      padding: 10px;
+      background-color: #f1f1f1;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .modal-footer {
+      border-top: 1px solid #ddd;
+      border-bottom: none;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+    }
+
+    .modal-content .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .modal-content .close:hover,
+    .modal-content .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      height: 100px;
+    }
+
+    .form-group input[type="submit"] {
+      background-color: #5edaf0;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header class="header">
+      <a href="#" class="logo">Simple Cooking</a>
+      <nav class="nav-items">
+        <a href="#">Home</a>
+        <a href="#">Recipes</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>Welcome to Simple Cooking</h1>
+        <p>Discover easy and delicious recipes you can make at home.</p>
+        <button id="openFormBtn">Add New Recipe</button>
+      </div>
+      <div class="recipes" id="recipesContainer">
+        <div class="recipe" onclick="showRecipeDetails(this)" data-title="Spaghetti Carbonara" data-image="https://static01.nyt.com/images/2021/02/14/dining/carbonara-horizontal/carbonara-horizontal-square640-v2.jpg" data-description="A classic Italian dish made with pasta, eggs, cheese, and pancetta." data-ingredients="200g spaghetti, 100g pancetta, 2 eggs, 50g Parmesan cheese, Salt, Pepper" data-instructions="1. Cook spaghetti. 2. Fry pancetta. 3. Mix eggs and cheese. 4. Combine everything and serve." data-contributor="Jane Doe" data-email="jane.doe@example.com">
+          <h3>Spaghetti Carbonara</h3>
+          <img src="https://static01.nyt.com/images/2021/02/14/dining/carbonara-horizontal/carbonara-horizontal-square640-v2.jpg" alt="Spaghetti Carbonara">
+          <p>A classic Italian dish made with pasta, eggs, cheese, and pancetta.</p>
+        </div>
+        <div class="recipe" onclick="showRecipeDetails(this)" data-title="Chicken Stir Fry" data-image="https://www.cookingclassy.com/wp-content/uploads/2019/12/chicken-stir-fry-1.jpg" data-description="Quick and flavorful chicken stir fry with fresh vegetables." data-ingredients="200g chicken breast, 1 bell pepper, 1 onion, 2 cups broccoli, 3 tbsp soy sauce, 1 tbsp olive oil" data-instructions="1. Cut chicken and vegetables. 2. Stir-fry chicken in olive oil. 3. Add vegetables and soy sauce. 4. Cook until vegetables are tender." data-contributor="John Smith" data-email="john.smith@example.com">
+          <h3>Chicken Stir Fry</h3>
+          <img src="https://www.cookingclassy.com/wp-content/uploads/2019/12/chicken-stir-fry-1.jpg" alt="Chicken Stir Fry">
+          <p>Quick and flavorful chicken stir fry with fresh vegetables.</p>
+        </div>
+        <div class="recipe" onclick="showRecipeDetails(this)" data-title="Chocolate Chip Cookies" data-image="https://sallysbakingaddiction.com/wp-content/uploads/2013/09/best-pumpkin-chocolate-chip-cookies.jpg" data-description="Soft and chewy cookies loaded with chocolate chips." data-ingredients="1 cup butter, 1 cup sugar, 2 cups flour, 1 cup chocolate chips, 2 eggs, 1 tsp vanilla extract" data-instructions="1. Cream butter and sugar. 2. Mix in eggs and vanilla. 3. Add flour and chocolate chips. 4. Bake at 350°F (175°C) for 10-12 minutes." data-contributor="Alice Brown" data-email="alice.brown@example.com">
+          <h3>Chocolate Chip Cookies</h3>
+          <img src="https://sallysbakingaddiction.com/wp-content/uploads/2013/09/best-pumpkin-chocolate-chip-cookies.jpg" alt="Chocolate Chip Cookies">
+          <p>Soft and chewy cookies loaded with chocolate chips.</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Recipe Details Modal -->
+  <div id="recipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeRecipeDetails()">&times;</span>
+      <h2 id="recipeTitle"></h2>
+      <p id="recipeDescription"></p>
+      <p><strong>Ingredients:</strong></p>
+      <p id="recipeIngredients"></p>
+      <p><strong>Instructions:</strong></p>
+      <p id="recipeInstructions"></p>
+      <p><strong>Contributor:</strong> <span id="recipeContributor"></span></p>
+      <p><strong>Contributor Email:</strong> <span id="recipeEmail"></span></p>
+    </div>
+  </div>
+
+  <!-- Add New Recipe Modal -->
+  <div id="addRecipeModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeAddRecipeModal()">&times;</span>
+      <h2>Add New Recipe</h2>
+      <form id="recipeForm">
+        <div class="form-group">
+          <label for="title">Recipe Title:</label>
+          <input type="text" id="title" name="title" required>
+        </div>
+        <div class="form-group">
+          <label for="image">Image URL:</label>
+          <input type="text" id="image" name="image" required>
+        </div>
+        <div class="form-group">
+          <label for="description">Description:</label>
+          <textarea id="description" name="description" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="ingredients">Ingredients:</label>
+          <textarea id="ingredients" name="ingredients" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="instructions">Instructions:</label>
+          <textarea id="instructions" name="instructions" required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="contributor">Contributor Name:</label>
+          <input type="text" id="contributor" name="contributor" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Contributor Email:</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <input type="submit" value="Submit Recipe">
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="copy">&copy; 2022 Simple Cooking</div>
+    <div class="bottom-links">
+      <a href="#">Home</a>
+      <a href="#">Recipes</a>
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script>
+    function showRecipeDetails(element) {
+      // Get data from clicked recipe
+      const title = element.getAttribute('data-title');
+      const description = element.getAttribute('data-description');
+      const ingredients = element.getAttribute('data-ingredients');
+      const instructions = element.getAttribute('data-instructions');
+      const contributor = element.getAttribute('data-contributor');
+      const email = element.getAttribute('data-email');
+
+      // Set data to modal
+      document.getElementById('recipeTitle').textContent = title;
+      document.getElementById('recipeDescription').textContent = description;
+      document.getElementById('recipeIngredients').textContent = ingredients;
+      document.getElementById('recipeInstructions').textContent = instructions;
+      document.getElementById('recipeContributor').textContent = contributor;
+      document.getElementById('recipeEmail').textContent = email;
+
+      // Show modal
+      document.getElementById('recipeModal').style.display = 'block';
+    }
+
+    function closeRecipeDetails() {
+      document.getElementById('recipeModal').style.display = 'none';
+    }
+
+    function openAddRecipeModal() {
+      document.getElementById('addRecipeModal').style.display = 'block';
+    }
+
+    function closeAddRecipeModal() {
+      document.getElementById('addRecipeModal').style.display = 'none';
+    }
+
+    function addNewRecipe(event) {
+      event.preventDefault();
+
+      const title = document.getElementById('title').value;
+      const image = document.getElementById('image').value;
+      const description = document.getElementById('description').value;
+      const ingredients = document.getElementById('ingredients').value;
+      const instructions = document.getElementById('instructions').value;
+      const contributor = document.getElementById('contributor').value;
+      const email = document.getElementById('email').value;
+
+      const recipeContainer = document.getElementById('recipesContainer');
+
+      const newRecipe = document.createElement('div');
+      newRecipe.className = 'recipe';
+      newRecipe.setAttribute('onclick', 'showRecipeDetails(this)');
+      newRecipe.setAttribute('data-title', title);
+      newRecipe.setAttribute('data-image', image);
+      newRecipe.setAttribute('data-description', description);
+      newRecipe.setAttribute('data-ingredients', ingredients);
+      newRecipe.setAttribute('data-instructions', instructions);
+      newRecipe.setAttribute('data-contributor', contributor);
+      newRecipe.setAttribute('data-email', email);
+
+      newRecipe.innerHTML = `
+        <h3>${title}</h3>
+        <img src="${image}" alt="${title}">
+        <p>${description}</p>
+      `;
+
+      recipeContainer.appendChild(newRecipe);
+
+      // Close the form
+      closeAddRecipeModal();
+    }
+
+    // Attach event handlers
+    document.getElementById('openFormBtn').addEventListener('click', openAddRecipeModal);
+    document.getElementById('recipeForm').addEventListener('submit', addNewRecipe);
+
+    // Close modal when clicking outside of it
+    window.onclick = function (event) {
+      if (event.target == document.getElementById('recipeModal')) {
+        closeRecipeDetails();
+      } else if (event.target == document.getElementById('addRecipeModal')) {
+        closeAddRecipeModal();
+      }
+    }
+  </script>
+</body>
+
+</html>
